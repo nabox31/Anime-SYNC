@@ -1,63 +1,124 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MAL Sync FR — Options</title><link rel="stylesheet" href="options.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réglages · MAL Sync FR</title>
+  <link rel="icon" href="../icons/32.png">
+  <link rel="stylesheet" href="../ui/common.css">
+  <link rel="stylesheet" href="options.css">
+  <script src="../ui/theme.js"></script>
+</head>
 <body>
-<main class="app-shell">
-  <header class="hero"><div class="hero-mark">✦</div><div><h1>MAL Sync FR</h1><p>Ton suivi anime, synchronisé avec style.</p></div><span class="version">PREMIUM UI</span></header>
-  <p><a href="../guide/guide.html" target="_blank">Ouvrir le tutoriel complet</a></p>
-  <p id="status" role="status" hidden></p>
-
-  <section>
-    <h2>1. Compte MyAnimeList</h2>
-    <p id="account"></p>
-    <ol>
-      <li>Ouvre <a href="https://myanimelist.net/apiconfig" target="_blank" rel="noopener">myanimelist.net/apiconfig</a> et clique sur <b>Create ID</b>.</li>
-      <li>Choisis <b>App Type : other</b> et colle cette adresse dans <b>App Redirect URL</b> :
-        <div class="line"><code id="redirect"></code><button type="button" id="copy">Copier</button></div></li>
-      <li>Après validation, copie le <b>Client ID</b> ci-dessous.</li>
-    </ol>
-    <label>Client ID<input id="clientId" autocomplete="off" spellcheck="false"></label>
-    <label>Client Secret (laisser vide avec le type « other »)<input id="clientSecret" type="password" autocomplete="off"></label>
-    <div class="line"><button type="button" id="login" class="main">Se connecter</button><button type="button" id="logout">Se déconnecter</button></div>
-  </section>
-
-  <section>
-    <h2>2. Synchronisation</h2>
-    <label>Quand un épisode est terminé
-      <select id="mode"><option value="auto">Enregistrer automatiquement</option><option value="ask">Me demander d’abord</option><option value="manual">Ne rien faire (ajout manuel uniquement)</option></select></label>
-    <label>Épisode terminé à partir de (% de la vidéo)<input id="threshold" type="number" min="50" max="99"></label>
-    <label>Part de la vidéo réellement lue au minimum (%)<input id="minWatched" type="number" min="0" max="95"></label>
-    <label>Ignorer les vidéos plus courtes que (secondes)<input id="minDuration" type="number" min="60" max="1200"></label>
-    <label class="check"><input id="confirmJump" type="checkbox">Demander confirmation si des épisodes sont sautés</label>
-    <label class="check"><input id="setDates" type="checkbox">Remplir les dates de début et de fin</label>
-    <label class="check"><input id="showOverlay" type="checkbox">Afficher le bouton « MAL » sur les pages d’épisodes</label>
-  </section>
-
-  <section class="settings-card">
-    <h2>3. Notifications & expérience</h2>
-    <label class="check"><input id="notifySaved" type="checkbox"> Notification après synchronisation réussie</label>
-    <label class="check"><input id="notifyAsk" type="checkbox"> Notification quand une confirmation est requise</label>
-    <label class="check"><input id="notifyErrors" type="checkbox"> Notification en cas d'erreur / connexion</label>
-    <label class="check"><input id="autoOpenPanel" type="checkbox"> Ouvrir le panneau automatiquement lors d'une détection</label>
-    <label class="check"><input id="overlayCompact" type="checkbox"> Panneau compact sur les sites</label>
-    <label class="check"><input id="privacyMode" type="checkbox"> Mode confidentialité (masquer le titre dans les notifications)</label>
-    <label>Thème de l'interface<select id="theme"><option value="violet">Violet — classique</option><option value="ocean">Océan — cyan</option><option value="rose">Rose — neon</option><option value="emerald">Émeraude — vert</option></select></label>
-    <label>Nombre d'actions conservées dans l'historique<input id="keepHistory" type="number" min="10" max="200" step="10"></label>
-    <label class="check"><input id="progressReset" type="checkbox"> Réinitialiser le suivi de progression quand un nouvel épisode est détecté</label>
-  </section>
-  <section>
-    <h2>4. Adresses des sites</h2>
-    <p>Une adresse par ligne (sans https://). Ajoute ici la nouvelle adresse quand un site change de domaine.</p>
-    <textarea id="domains" rows="10" spellcheck="false" aria-label="Adresses des sites"></textarea>
-  </section>
-  <button type="button" id="save" class="main">Enregistrer les réglages</button>
-
-  <section>
-    <h2>5. Associations mémorisées</h2>
-    <p>Supprime une ligne si le mauvais anime a été choisi.</p>
-    <div id="mappings"></div>
-  </section>
-</main>
+<div class="layout">
+  <aside>
+    <div class="brand"><img src="../icons/48.png" alt="">MAL Sync FR</div>
+    <nav aria-label="Réglages">
+      <a href="#compte"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>Compte</a>
+      <a href="#lecture"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>Lecture</a>
+      <a href="#interface"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M10 9v11"/></svg>Interface</a>
+      <a href="#sites"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Sites et lecteurs</a>
+      <a href="#liens"><svg viewBox="0 0 24 24"><path d="M10 14l4-4M7 12l-2 2a4 4 0 0 0 6 6l3-3m-4-10 3-3a4 4 0 0 1 6 6l-2 2"/></svg>Associations</a>
+    </nav>
+    <div class="help"><a href="../guide/guide.html" target="_blank" rel="noopener">Guide d’utilisation ↗</a><small id="version"></small></div>
+  </aside>
+  <main>
+    <p class="eyebrow">RÉGLAGES</p>
+    <section id="compte">
+      <h1>Compte MyAnimeList</h1>
+      <p>Relie ton compte pour mettre à jour ta liste au fil des épisodes.</p>
+      <div class="card account line">
+        <span class="avatar">MAL</span>
+        <div class="grow"><h2 id="account">MyAnimeList</h2><p id="connection"><span class="dot"></span> <span id="state">Vérification…</span></p></div>
+        <button id="logout" hidden>Se déconnecter</button>
+      </div>
+      <form class="card" id="auth">
+        <h2>Première connexion</h2>
+        <ol>
+          <li>Ouvre <a href="https://myanimelist.net/apiconfig" target="_blank" rel="noopener">MyAnimeList API ↗</a> et clique sur <b>Create ID</b>.</li>
+          <li>Choisis le type <b>other</b>. Dans <b>App Redirect URL</b>, colle cette adresse.
+            <div class="line"><code class="grow" id="redirect"></code><button type="button" id="copy">Copier</button></div>
+          </li>
+          <li>Valide le formulaire sur MyAnimeList et récupère ton <b>Client ID</b>.</li>
+        </ol>
+        <label>Client ID<input id="clientId" placeholder="Colle ton identifiant d’application" required autocomplete="off" spellcheck="false"></label>
+        <details><summary>Application de type « web »</summary>
+          <label>Client Secret<input id="clientSecret" type="password" autocomplete="off"></label>
+        </details>
+        <button id="login" class="main">Se connecter à MyAnimeList</button>
+      </form>
+      <p class="privacy">Tes identifiants de connexion restent dans ce profil de navigateur. Seul MyAnimeList les reçoit.</p>
+    </section>
+    <form id="preferences" novalidate>
+      <section id="lecture" hidden>
+        <h1>Lecture et synchronisation</h1>
+        <p>Choisis à quel moment un épisode compte comme vu.</p>
+        <div class="card">
+          <label>À la fin d’un épisode
+            <select id="mode">
+              <option value="auto">Enregistrer automatiquement</option>
+              <option value="ask">Demander ma confirmation</option>
+              <option value="manual">Uniquement sur action manuelle</option>
+            </select>
+          </label>
+          <div class="columns">
+            <label>Position atteinte (%)<input type="number" id="threshold" required></label>
+            <label>Part réellement lue (%)<input type="number" id="minWatched" required></label>
+            <label>Durée minimale (s)<input type="number" id="minDuration" required></label>
+          </div>
+          <p id="example" class="example"></p>
+          <label class="check"><input type="checkbox" id="confirmJump">Confirmer les sauts d’épisodes en mode automatique</label>
+          <label class="check"><input type="checkbox" id="setDates">Renseigner les dates de début et de fin sur MyAnimeList</label>
+          <label class="check"><input type="checkbox" id="progressReset">Repartir de zéro à chaque ouverture d’un épisode</label>
+        </div>
+        <div class="card"><label>Nombre d’actions conservées dans l’historique<input type="number" id="keepHistory" required></label>
+          <small>De 10 à 200. Réduire cette limite retire les actions les plus anciennes.</small>
+        </div>
+      </section>
+      <section id="interface" hidden>
+        <h1>Interface et notifications</h1>
+        <p>Personnalise le panneau de lecture et les alertes du navigateur.</p>
+        <div class="card">
+          <h2>Couleur de l’interface</h2>
+          <div id="themes" role="radiogroup" aria-label="Thème">
+            <label data-theme="violet"><input name="theme" type="radio" value="violet">Violet</label>
+            <label data-theme="ocean"><input name="theme" type="radio" value="ocean">Océan</label>
+            <label data-theme="rose"><input name="theme" type="radio" value="rose">Rose</label>
+            <label data-theme="emerald"><input name="theme" type="radio" value="emerald">Émeraude</label>
+          </div>
+          <label class="check"><input id="showOverlay" type="checkbox">Afficher le bouton MAL sur les pages d’épisodes</label>
+          <label class="check"><input id="autoOpenPanel" type="checkbox">Ouvrir le panneau à la détection d’un épisode</label>
+          <label class="check"><input id="overlayCompact" type="checkbox">Utiliser un panneau compact</label>
+        </div>
+        <div class="card">
+          <h2>Notifications</h2>
+          <label class="check"><input id="notifySaved" type="checkbox">Épisode synchronisé</label>
+          <label class="check"><input id="notifyAsk" type="checkbox">Confirmation nécessaire</label>
+          <label class="check"><input id="notifyErrors" type="checkbox">Échec ou envoi différé</label>
+          <label class="check"><input id="privacyMode" type="checkbox">Masquer le titre et le numéro dans les notifications</label>
+        </div>
+      </section>
+      <section id="sites" hidden>
+        <h1>Sites et lecteurs</h1>
+        <p>Une adresse par ligne. Ajoute uniquement les domaines auxquels tu fais confiance.</p>
+        <div class="card">
+          <label>Sites de détection<textarea id="domains" rows="7" spellcheck="false"></textarea></label>
+          <small>L’extension y cherche le titre et l’épisode, puis suit la lecture.</small>
+          <label>Lecteurs vidéo externes<textarea id="readers" rows="3" placeholder="lecteur.exemple.fr" spellcheck="false"></textarea></label>
+          <small>Seule la progression vidéo est suivie sur ces domaines. Tu peux aussi les autoriser depuis l’onglet Épisode de l’extension.</small>
+          <button type="button" id="defaults">Rétablir les domaines par défaut</button>
+        </div>
+      </section>
+      <div id="toolbar" class="line" hidden><span id="dirty" class="grow"></span><button type="button" id="reset">Annuler</button><button class="main" id="save">Enregistrer</button></div>
+    </form>
+    <section id="liens" hidden>
+      <h1>Associations</h1>
+      <p>Retire une association erronée, puis recharge la page de l’épisode pour choisir une autre fiche.</p>
+      <div id="mappings" class="card"></div>
+    </section>
+    <p role="status" id="notice" class="notice" hidden></p>
+  </main>
+</div>
 <script type="module" src="options.js"></script>
 </body>
 </html>
