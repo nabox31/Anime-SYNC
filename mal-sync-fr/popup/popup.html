@@ -1,25 +1,46 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><title>MAL Sync FR</title><link rel="stylesheet" href="popup.css"></head>
+<head>
+  <meta charset="utf-8">
+  <title>MAL Sync FR</title>
+  <link rel="stylesheet" href="../ui/common.css">
+  <link rel="stylesheet" href="popup.css">
+  <script src="../ui/theme.js"></script>
+</head>
 <body>
-  <header><strong>MAL Sync FR</strong><span id="user"></span><button id="options" title="Options" aria-label="Options">⚙</button></header>
-  <nav>
-    <button data-tab="now" aria-selected="true">Épisode</button>
-    <button data-tab="list">Ma liste</button>
-    <button data-tab="add">Ajouter</button>
-    <button data-tab="history">Historique</button>
+  <header class="line">
+    <div class="brand"><img src="../icons/48.png" alt="">MAL Sync FR</div>
+    <div id="account" class="line"><span class="dot"></span><span id="user"></span></div>
+    <button id="options" title="Réglages" aria-label="Réglages">
+      <svg viewBox="0 0 24 24"><path d="M4 7h3m5 0h8M4 17h8m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+    </button>
+  </header>
+  <nav role="tablist" aria-label="Suivi">
+    <button role="tab" id="episodeTab" aria-controls="now" aria-selected="true">Épisode</button>
+    <button role="tab" id="listTab" aria-controls="list" aria-selected="false" tabindex="-1">Ma liste</button>
+    <button role="tab" id="addTab" aria-controls="add" aria-selected="false" tabindex="-1">Ajouter</button>
+    <button role="tab" id="historyTab" aria-controls="history" aria-selected="false" tabindex="-1">Historique<span id="count" hidden></span></button>
   </nav>
-  <p id="notice" role="status" hidden></p>
+  <p id="notice" class="notice" role="status" hidden></p>
   <main>
-    <section id="now"></section>
-    <section id="list" hidden></section>
-    <section id="add" hidden>
-      <form id="searchForm"><input id="query" type="search" placeholder="Titre de l’anime" aria-label="Titre de l’anime" minlength="3" required><button>Chercher</button></form>
+    <section id="now" role="tabpanel" aria-labelledby="episodeTab">
+      <div id="episode"></div><div id="readers" hidden></div>
+    </section>
+    <section id="list" role="tabpanel" aria-labelledby="listTab" hidden>
+      <input id="filter" type="search" placeholder="Filtrer les séries chargées…" aria-label="Filtrer ma liste">
+      <div id="watching"></div>
+      <button id="more" hidden>Charger la suite</button>
+    </section>
+    <section id="add" role="tabpanel" aria-labelledby="addTab" hidden>
+      <form class="line" id="searchForm">
+        <input id="query" class="grow" type="search" placeholder="Titre de l’anime" aria-label="Titre de l’anime" minlength="3" maxlength="64" required>
+        <button class="main">Chercher</button>
+      </form>
       <div id="results"></div>
     </section>
-    <section id="history" hidden></section>
+    <section id="history" role="tabpanel" aria-labelledby="historyTab" hidden></section>
   </main>
-  <script src="../lib/panel.js"></script>
+  <script src="../ui/panel.js"></script>
   <script type="module" src="popup.js"></script>
 </body>
 </html>

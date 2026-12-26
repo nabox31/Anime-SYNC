@@ -34,7 +34,7 @@ export function similarity(a, b) {
 
 export function titlesOf(anime) {
   const alt = anime.alternative_titles || {};
-  return [anime.title, alt.en, ...(alt.synonyms || [])].filter(Boolean);
+  return [anime.title, alt.en, alt.ja, ...(alt.synonyms || [])].filter(Boolean);
 }
 
 const SERIES = ['tv', 'ona'];
@@ -77,7 +77,7 @@ export function buildQueries(info) {
 /** Suit la chaîne des suites (sequel) à partir d'une fiche. */
 async function* sequels(start, details) {
   const seen = new Set([start.id]);
-  let current = await details(start.id);
+  let current = start.related_anime ? start : await details(start.id);
   for (let i = 0; i < 25; i++) {
     const links = (current.related_anime || []).filter((r) => r.relation_type === 'sequel' && !seen.has(r.node.id));
     if (!links.length) return;
@@ -125,7 +125,7 @@ export async function resolveAnime(info, { search, details }) {
   }
   const exact = ranked.filter((r) => r.exact);
   let anime = exact[0]?.anime || null;
-  let sure = exact.length === 1 && ['tv'].includes(info.kind);
+  let sure = exact.length === 1 && info.kind === 'tv' && Number.isSafeInteger(info.episode) && info.episode > 0;
   let offset = 0;
 
   const season = Math.max(parseTitle(info.title).season, info.season || 1);
@@ -141,6 +141,7 @@ export async function resolveAnime(info, { search, details }) {
   if (anime && info.kind === 'tv') {
     const over = await findOverflow(anime, info.episode, details);
     if (over) { anime = over.anime; offset = over.offset; sure = false; }
+    else if (anime.num_episodes && info.episode > anime.num_episodes) sure = false;
   }
   const candidates = [anime, ...ranked.map((r) => r.anime)].filter(Boolean)
     .filter((a, i, all) => all.findIndex((b) => b.id === a.id) === i).slice(0, 6);

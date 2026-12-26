@@ -1,24 +1,10 @@
-# MAL Sync FR
+# MAL Sync FR 2.0
 
-Extension (Chrome, Edge, Brave, Opera) qui synchronise les épisodes vus sur Anime-Sama et Voiranime avec MyAnimeList.
+Ouvre **guide/guide.html** dans ton navigateur pour le guide complet.
 
-**Tutoriel complet : ouvre `guide/guide.html`** (double-clic).
+1. Décompresse l’archive et conserve le dossier `mal-sync-fr`.
+2. Dans `chrome://extensions` ou `edge://extensions`, active le mode développeur puis choisis **Charger l’extension non empaquetée**. Sélectionne le dossier qui contient `manifest.json`.
+3. Ouvre les réglages et suis les instructions de la rubrique **Compte**.
+4. Si la lecture reste à zéro, autorise le domaine de ton lecteur dans l’onglet **Épisode** et recharge la page.
 
-En bref :
-1. `chrome://extensions` → Mode développeur → « Charger l'extension non empaquetée » → ce dossier.
-2. Sur https://myanimelist.net/apiconfig : Create ID, type `other`, redirection
-   `https://gilapipobjaliehamhengjachjdoohho.chromiumapp.org/`
-3. Options de l'extension → coller le Client ID → Se connecter.
-
-## Fichiers
-| Fichier | Rôle |
-|---|---|
-| `manifest.json` | Déclaration de l'extension |
-| `background.js` | Synchronisation, file d'attente, historique |
-| `content/detect.js` | Détection de l'épisode et panneau sur la page |
-| `content/player.js` | Suivi de la lecture vidéo |
-| `lib/parse.js` | Lecture des titres et numéros (à adapter si un site change) |
-| `lib/match.js` | Association avec la fiche MAL |
-| `lib/mal.js` | Connexion et API MyAnimeList |
-| `lib/sync.js` | Règles de mise à jour de la liste |
-| `popup/`, `options/` | Interfaces |
+Pour une mise à jour, garde le même dossier et recharge l’extension existante. Les anciens envois associés au compte connecté sont à vérifier dans **Historique**.
