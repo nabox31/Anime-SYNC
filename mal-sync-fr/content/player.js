@@ -1,31 +1,44 @@
-/* Suit la lecture des vidéos, y compris dans les lecteurs intégrés (iframes). */
+/* Chaque échantillon appartient à une détection précise, même si le lecteur est réutilisé. */
 (() => {
   if (globalThis.__msfPlayer) return;
   globalThis.__msfPlayer = true;
   const videos = new WeakMap();
-  let pausedUntil = 0;
 
-  function onEvent(event) {
-    const v = event.target;
-    if (!(v instanceof HTMLVideoElement) || !Number.isFinite(v.duration) || v.duration < 60) return;
-    let s = videos.get(v);
-    if (!s) videos.set(v, (s = { last: v.currentTime, acc: 0, sentAt: 0 }));
-    const step = v.currentTime - s.last;
-    // Seule la lecture continue compte : les sauts dans la barre sont ignorés
-    if (!v.seeking && step > 0 && step < 2 * Math.max(1, v.playbackRate)) s.acc += step;
-    s.last = v.currentTime;
+  async function report(event) {
+    const video = event.target;
+    if (!(video instanceof HTMLVideoElement) || !Number.isFinite(video.duration) || video.duration < 60) return;
+    let s = videos.get(video);
+    if (!s || s.source !== video.currentSrc) {
+      s = { source: video.currentSrc, last: video.currentTime, seconds: 0, next: 0 };
+      videos.set(video, s);
+    }
+    const step = video.currentTime - s.last;
+    s.last = video.currentTime;
+    if (event.type === 'seeking' || video.seeking) return;
+    if (s.token && step > 0 && step < 2 * Math.max(1, video.playbackRate)) s.seconds += step;
     const now = Date.now();
-    if (event.type === 'timeupdate' && (now - s.sentAt < 4000 || s.acc === 0)) return;
-    if (now < pausedUntil) return;
-    const delta = s.acc;
-    s.acc = 0; s.sentAt = now;
+    if (s.busy || (event.type === 'timeupdate' && now < s.next)) return;
+    s.busy = true;
     try {
-      chrome.runtime.sendMessage({ type: 'progress', delta, time: v.currentTime, duration: v.duration }, (r) => {
-        if (chrome.runtime.lastError) return;
-        // Onglet sans anime détecté : on se tait pendant un moment
-        if (r?.data && r.data.tracked === false) { pausedUntil = Date.now() + 15000; s.acc += delta; }
+      if (!s.token) {
+        const reply = await chrome.runtime.sendMessage({ type: 'track' });
+        s.token = reply?.data?.token;
+        s.next = now + (s.token ? 4000 : 8000);
+        return;
+      }
+      const delta = s.seconds;
+      s.seconds = 0;
+      s.next = now + 4000;
+      const reply = await chrome.runtime.sendMessage({
+        type: 'progress', token: s.token, delta, time: video.currentTime, duration: video.duration
       });
-    } catch { /* extension rechargée : recharger la page */ }
+      if (!reply?.data?.tracked || reply.data.stop) {
+        s.token = null;
+        s.seconds = 0;
+        s.next = now + (reply?.data?.stop ? 8000 : 0);
+      }
+    } catch { s.next = now + 15000; }
+    finally { s.busy = false; }
   }
-  for (const type of ['timeupdate', 'pause', 'ended']) document.addEventListener(type, onEvent, true);
+  for (const type of ['playing', 'seeking', 'timeupdate', 'pause', 'ended']) document.addEventListener(type, report, true);
 })();
