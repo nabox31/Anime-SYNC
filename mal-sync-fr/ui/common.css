@@ -1,0 +1,50 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,p { margin: 0 }
+h1,h2,h3,.brand { letter-spacing: -.025em; line-height: 1.25 }
+a { color: var(--accent); text-underline-offset: 3px }
+button,input,textarea,select { color: inherit; font: inherit }
+button,.button {
+  background: var(--raised);
+  padding: .65em 1em;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--ink);
+}
+button.main,.button.main { background: var(--primary); border-color: #ffffff10; color: white }
+button:hover,.button:hover { filter: brightness(1.16); border-color: var(--line) }
+button:disabled { opacity: .6; cursor: default }
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px
+}
+input:not([type=checkbox]),textarea,select,code {
+  min-width: 0;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  padding: .65em .8em;
+}
+input:focus,textarea:focus,select:focus { border-color: var(--accent) }
+input::placeholder { color: #9195ad }
+input { accent-color: var(--accent) }
+small,.muted { color: var(--muted) }
+.brand,.line { display: flex; align-items: center; gap: 10px }
+.brand { font-size: 19px; font-weight: 700 }
+.brand img { width: 36px; height: 36px }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.notice { padding: 10px 14px; border-radius: 10px; background: var(--tint); color: var(--accent); overflow-wrap: anywhere }
+.notice.error { color: #ffb6b9; background: #522932 }
+.dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--muted) }
+.online .dot { background: var(--green); box-shadow:0 0 0 4px #72eeb512 }
+svg { flex-shrink: 0; width: 20px; height: 20px; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
