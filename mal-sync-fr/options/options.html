@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MAL Sync FR — Options</title><link rel="stylesheet" href="options.css"></head>
+<body>
+<main class="app-shell">
+  <header class="hero"><div class="hero-mark">✦</div><div><h1>MAL Sync FR</h1><p>Ton suivi anime, synchronisé avec style.</p></div><span class="version">PREMIUM UI</span></header>
+  <p><a href="../guide/guide.html" target="_blank">Ouvrir le tutoriel complet</a></p>
+  <p id="status" role="status" hidden></p>
+
+  <section>
+    <h2>1. Compte MyAnimeList</h2>
+    <p id="account"></p>
+    <ol>
+      <li>Ouvre <a href="https://myanimelist.net/apiconfig" target="_blank" rel="noopener">myanimelist.net/apiconfig</a> et clique sur <b>Create ID</b>.</li>
+      <li>Choisis <b>App Type : other</b> et colle cette adresse dans <b>App Redirect URL</b> :
+        <div class="line"><code id="redirect"></code><button type="button" id="copy">Copier</button></div></li>
+      <li>Après validation, copie le <b>Client ID</b> ci-dessous.</li>
+    </ol>
+    <label>Client ID<input id="clientId" autocomplete="off" spellcheck="false"></label>
+    <label>Client Secret (laisser vide avec le type « other »)<input id="clientSecret" type="password" autocomplete="off"></label>
+    <div class="line"><button type="button" id="login" class="main">Se connecter</button><button type="button" id="logout">Se déconnecter</button></div>
+  </section>
+
+  <section>
+    <h2>2. Synchronisation</h2>
+    <label>Quand un épisode est terminé
+      <select id="mode"><option value="auto">Enregistrer automatiquement</option><option value="ask">Me demander d’abord</option><option value="manual">Ne rien faire (ajout manuel uniquement)</option></select></label>
+    <label>Épisode terminé à partir de (% de la vidéo)<input id="threshold" type="number" min="50" max="99"></label>
+    <label>Part de la vidéo réellement lue au minimum (%)<input id="minWatched" type="number" min="0" max="95"></label>
+    <label>Ignorer les vidéos plus courtes que (secondes)<input id="minDuration" type="number" min="60" max="1200"></label>
+    <label class="check"><input id="confirmJump" type="checkbox">Demander confirmation si des épisodes sont sautés</label>
+    <label class="check"><input id="setDates" type="checkbox">Remplir les dates de début et de fin</label>
+    <label class="check"><input id="showOverlay" type="checkbox">Afficher le bouton « MAL » sur les pages d’épisodes</label>
+  </section>
+
+  <section class="settings-card">
+    <h2>3. Notifications & expérience</h2>
+    <label class="check"><input id="notifySaved" type="checkbox"> Notification après synchronisation réussie</label>
+    <label class="check"><input id="notifyAsk" type="checkbox"> Notification quand une confirmation est requise</label>
+    <label class="check"><input id="notifyErrors" type="checkbox"> Notification en cas d'erreur / connexion</label>
+    <label class="check"><input id="autoOpenPanel" type="checkbox"> Ouvrir le panneau automatiquement lors d'une détection</label>
+    <label class="check"><input id="overlayCompact" type="checkbox"> Panneau compact sur les sites</label>
+    <label class="check"><input id="privacyMode" type="checkbox"> Mode confidentialité (masquer le titre dans les notifications)</label>
+    <label>Thème de l'interface<select id="theme"><option value="violet">Violet — classique</option><option value="ocean">Océan — cyan</option><option value="rose">Rose — neon</option><option value="emerald">Émeraude — vert</option></select></label>
+    <label>Nombre d'actions conservées dans l'historique<input id="keepHistory" type="number" min="10" max="200" step="10"></label>
+    <label class="check"><input id="progressReset" type="checkbox"> Réinitialiser le suivi de progression quand un nouvel épisode est détecté</label>
+  </section>
+  <section>
+    <h2>4. Adresses des sites</h2>
+    <p>Une adresse par ligne (sans https://). Ajoute ici la nouvelle adresse quand un site change de domaine.</p>
+    <textarea id="domains" rows="10" spellcheck="false" aria-label="Adresses des sites"></textarea>
+  </section>
+  <button type="button" id="save" class="main">Enregistrer les réglages</button>
+
+  <section>
+    <h2>5. Associations mémorisées</h2>
+    <p>Supprime une ligne si le mauvais anime a été choisi.</p>
+    <div id="mappings"></div>
+  </section>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

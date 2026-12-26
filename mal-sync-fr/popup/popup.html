@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>MAL Sync FR</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><strong>MAL Sync FR</strong><span id="user"></span><button id="options" title="Options" aria-label="Options">⚙</button></header>
+  <nav>
+    <button data-tab="now" aria-selected="true">Épisode</button>
+    <button data-tab="list">Ma liste</button>
+    <button data-tab="add">Ajouter</button>
+    <button data-tab="history">Historique</button>
+  </nav>
+  <p id="notice" role="status" hidden></p>
+  <main>
+    <section id="now"></section>
+    <section id="list" hidden></section>
+    <section id="add" hidden>
+      <form id="searchForm"><input id="query" type="search" placeholder="Titre de l’anime" aria-label="Titre de l’anime" minlength="3" required><button>Chercher</button></form>
+      <div id="results"></div>
+    </section>
+    <section id="history" hidden></section>
+  </main>
+  <script src="../lib/panel.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

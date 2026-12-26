@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "MAL Sync FR",
+  "version": "1.0.0",
+  "description": "Synchronise tes épisodes vus sur Anime-Sama et Voiranime avec ta liste MyAnimeList.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAudvlZNy2c7O30kK83PaE51+RUHDGDeEfGCwrfc+ryO+Av0Szfg+4H020wZUzH1zZl+6OwozxjO7bFuEsAaYxIHVUzNP1sMeDb8S3JPQy6eIEm27BjZiHeMms0XOczexnc2CcXf7mG9JhtYuay6hHPAA0RnZN3mju01CbqWIHUCWETk5qrRuV3nuk0F2tVyN0AdIvm4iKGxagWruy+ueq+lz8/blRWkHbiZiK7I/gdgurOCkGpCHcw5ZSpKFrFfOEHh6zR9EJ0mk2FVlKc7x1O0HjqZ594AKvxvZ7dD9f1zY/jbbfu7FYKxbZeEUQPvfHx74o2N5E/4M+rQ3XCb5gkwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "identity",
+    "scripting",
+    "alarms",
+    "activeTab",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content/player.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

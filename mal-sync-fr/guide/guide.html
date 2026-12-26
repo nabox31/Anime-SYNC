@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutoriel MAL Sync FR</title>
+<style>
+body{margin:0;background:#16151f;color:#ecebf5;font:16px/1.65 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+h1{margin:0 0 4px}h2{margin:36px 0 8px;border-bottom:2px solid #5b4bd6;padding-bottom:4px}h3{margin:20px 0 4px}
+a{color:#a99cff}
+code{background:#0f0e16;padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+li{margin:5px 0}
+.note{background:#201e2d;border-left:4px solid #a99cff;padding:10px 14px;border-radius:8px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #3a3750;padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<h1>MAL Sync FR : le tutoriel</h1>
+<p>Compte environ 5 minutes. Il te faut un ordinateur avec Chrome, Edge, Brave ou Opera, et un compte MyAnimeList.</p>
+
+<h2>1. Installer l’extension</h2>
+<ol>
+<li>Décompresse <code>mal-sync-fr.zip</code> dans un dossier que tu vas <b>garder</b> (Documents, par exemple). Si tu le supprimes, l’extension disparaît.</li>
+<li>Ouvre la page des extensions en tapant dans la barre d’adresse :
+  <ul><li>Chrome : <code>chrome://extensions</code></li><li>Edge : <code>edge://extensions</code></li><li>Brave : <code>brave://extensions</code></li><li>Opera : <code>opera://extensions</code></li></ul></li>
+<li>Active le <b>Mode développeur</b> (en haut à droite, ou à gauche sur Edge).</li>
+<li>Clique sur <b>Charger l’extension non empaquetée</b> et choisis le dossier <code>mal-sync-fr</code> (celui qui contient <code>manifest.json</code>).</li>
+<li>La page des options s’ouvre. Épingle aussi l’icône : bouton puzzle 🧩 puis la punaise à côté de « MAL Sync FR ».</li>
+</ol>
+
+<h2>2. Créer ta clé MyAnimeList (une seule fois)</h2>
+<p>MyAnimeList demande à chaque application de s’identifier avec un « Client ID ». Tu crées le tien, gratuitement.</p>
+<ol>
+<li>Connecte-toi sur <a href="https://myanimelist.net" target="_blank" rel="noopener">myanimelist.net</a>.</li>
+<li>Ouvre <a href="https://myanimelist.net/apiconfig" target="_blank" rel="noopener">myanimelist.net/apiconfig</a> puis clique sur <b>Create ID</b>.</li>
+<li>Remplis le formulaire :
+<table>
+<tr><th>Champ</th><th>Quoi mettre</th></tr>
+<tr><td>App Name</td><td>MAL Sync perso</td></tr>
+<tr><td>App Type</td><td><b>other</b></td></tr>
+<tr><td>App Description</td><td>Personal browser extension to update my own anime list.</td></tr>
+<tr><td>App Redirect URL</td><td><code>https://gilapipobjaliehamhengjachjdoohho.chromiumapp.org/</code><br>Copie-la exactement, avec le <code>/</code> final.</td></tr>
+<tr><td>Homepage URL</td><td>L’adresse de ton profil MyAnimeList</td></tr>
+<tr><td>Commercial / Non-Commercial</td><td>non-commercial</td></tr>
+<tr><td>Name / Company Name</td><td>Ton nom ou ton pseudo</td></tr>
+<tr><td>Purpose of Use</td><td>hobbyist</td></tr>
+</table></li>
+<li>Accepte les conditions, valide, puis copie le <b>Client ID</b> (bouton <i>Edit</i> de ton application si tu ne le vois pas).</li>
+</ol>
+
+<h2>3. Connecter ton compte</h2>
+<ol>
+<li>Dans les options de l’extension (roue ⚙ du popup), colle le <b>Client ID</b>. Laisse « Client Secret » vide.</li>
+<li>Clique sur <b>Se connecter</b>, puis sur <b>Allow</b> dans la fenêtre MyAnimeList.</li>
+<li>Tu dois voir « ✅ Connecté en tant que … ». Actualise les pages d’anime déjà ouvertes.</li>
+</ol>
+<p class="note">Ton mot de passe n’est jamais vu par l’extension. Les clés de connexion restent dans ton navigateur et ne sont envoyées qu’à MyAnimeList. Ne partage pas ton dossier de profil navigateur.</p>
+
+<h2>4. Utiliser l’extension</h2>
+<h3>Détection automatique</h3>
+<p>Ouvre un épisode sur Anime-Sama ou Voiranime. Une pastille <b>MAL · Ép. X</b> apparaît en bas à droite ; clique dessus pour voir le détail. L’icône de l’extension montre le même panneau.</p>
+<p>La <b>première fois</b>, si le titre est ambigu (remake, saison, film, numérotation différente), le panneau te demande de choisir la bonne fiche. Ton choix est mémorisé. Rien n’est écrit sur ton compte avant.</p>
+<h3>Épisode terminé</h3>
+<p>Par défaut, l’épisode est enregistré quand la vidéo atteint 85 % <b>et</b> qu’au moins 50 % ont réellement été lus. Avancer directement à la fin ne suffit donc pas. Un bouton <b>Annuler</b> apparaît ensuite.</p>
+<p>Tu préfères valider toi-même ? Dans les options, choisis « Me demander d’abord » ou « Ne rien faire ».</p>
+<h3>Ajouter un épisode à la main</h3>
+<ul>
+<li><b>Sur la page de l’épisode</b> : vérifie le numéro et clique sur « Marquer comme vu ».</li>
+<li><b>Onglet Ma liste</b> du popup : tes animes en cours, avec le prochain numéro prérempli. Clique sur « Valider ».</li>
+<li><b>Onglet Ajouter</b> : cherche n’importe quel anime et indique le nombre d’épisodes vus.</li>
+<li><b>Onglet Historique</b> : annule une modification.</li>
+</ul>
+<p class="note">Le nombre envoyé à MAL est le <b>total d’épisodes vus</b> : valider « 12 » compte les épisodes 1 à 12. En automatique, l’extension ne fait jamais reculer ton compteur et demande confirmation si tu sautes des épisodes.</p>
+<h3>Le décalage</h3>
+<p>Certains sites numérotent les épisodes à la suite alors que MAL sépare les saisons. Exemple : le site affiche l’épisode 13, mais sur MAL c’est l’épisode 1 de la saison 2. Clique sur « Ce n’est pas le bon anime ? », mets <b>-12</b> dans « Décalage », puis clique sur la fiche de la saison 2.</p>
+
+<h2>5. Quand un site change d’adresse</h2>
+<ol>
+<li>Va sur la nouvelle adresse.</li>
+<li>Ouvre le popup de l’extension et clique sur <b>Activer sur …</b></li>
+<li>Actualise la page de l’épisode.</li>
+</ol>
+<p>Tu peux aussi modifier la liste dans les options. N’active que des sites auxquels tu fais confiance : il existe beaucoup de copies frauduleuses.</p>
+
+<h2>6. Dépannage</h2>
+<table>
+<tr><th>Problème</th><th>Solution</th></tr>
+<tr><td>La connexion échoue ou MAL affiche une erreur</td><td>Vérifie le Client ID (sans espace), le type <b>other</b> et l’adresse de redirection exacte. Si ton application est de type « web », colle aussi le Client Secret.</td></tr>
+<tr><td>Aucune pastille sur la page</td><td>Actualise la page. Vérifie que l’adresse est dans les options et que tu es sur un épisode, pas sur la fiche de l’anime.</td></tr>
+<tr><td>La barre verte n’avance pas</td><td>Actualise la page ou change de lecteur (Lecteur 1, 2…). En attendant, utilise « Marquer comme vu ».</td></tr>
+<tr><td>Mauvais anime ou mauvaise saison</td><td>« Ce n’est pas le bon anime ? ». Pour oublier un choix : Options → Associations mémorisées.</td></tr>
+<tr><td>Épisode 12.5</td><td>MAL n’accepte que des nombres entiers : rien n’est envoyé automatiquement.</td></tr>
+<tr><td>Pas de connexion internet</td><td>L’épisode est gardé en attente et renvoyé automatiquement.</td></tr>
+<tr><td>Autre erreur</td><td><code>chrome://extensions</code> → MAL Sync FR → « Erreurs », puis recharge l’extension (flèche ronde) et actualise la page.</td></tr>
+</table>
+
+<h2>7. Bon à savoir</h2>
+<ul>
+<li>L’extension demande l’accès à « tous les sites » parce que les lecteurs vidéo sont hébergés sur des domaines différents qui changent souvent. Elle n’y lit que l’avancement des vidéos et l’ignore sur les onglets sans épisode détecté.</li>
+<li>Elle fonctionne sur ordinateur (navigateurs basés sur Chromium). Elle n’est pas prévue pour Firefox ni pour mobile.</li>
+<li>Pour la mettre à jour : remplace les fichiers du dossier, puis clique sur la flèche ronde dans la page des extensions.</li>
+<li>Elle ne fournit aucune vidéo. Pense aux offres légales (Crunchyroll, ADN, Netflix…) pour soutenir les créateurs.</li>
+</ul>
+</main>
+</body>
+</html>
