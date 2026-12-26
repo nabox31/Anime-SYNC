@@ -1,6 +1,6 @@
 /* Calcule la modification à envoyer à MyAnimeList (fonction pure). */
 export function computeUpdate({ list, total, episode, manual = false, setDates = true, today }) {
-  if (!Number.isInteger(episode) || episode < 0) return { skip: 'Numéro d’épisode non entier : à ajouter à la main.' };
+  if (!Number.isSafeInteger(episode) || episode < (manual ? 0 : 1)) return { skip: 'Numéro d’épisode non entier : à ajouter à la main.' };
   if (total > 0 && episode > total) return { skip: `Cette fiche n’a que ${total} épisodes : vérifie l’anime ou le décalage.` };
   const current = list?.num_episodes_watched ?? 0;
   const finished = total > 0 && episode === total;
@@ -27,12 +27,14 @@ export function computeUpdate({ list, total, episode, manual = false, setDates =
 }
 
 /** Valeurs à renvoyer pour annuler ; null = l'anime n'était pas dans la liste. */
-export function restoreBody(previous) {
+export function restoreBody(previous, changes = {}) {
   if (!previous) return null;
   return {
     status: previous.status,
     num_watched_episodes: previous.num_episodes_watched ?? 0,
     is_rewatching: Boolean(previous.is_rewatching),
-    num_times_rewatched: previous.num_times_rewatched ?? 0
+    num_times_rewatched: previous.num_times_rewatched ?? 0,
+    ...(changes.start_date ? { start_date: previous.start_date || '' } : {}),
+    ...(changes.finish_date ? { finish_date: previous.finish_date || '' } : {})
   };
 }

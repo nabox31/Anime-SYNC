@@ -20,8 +20,10 @@
     if (/scan/i.test(section)) return null;
     const select = doc.querySelector('#selectEpisodes');
     if (!select || select.selectedIndex < 0) return null;
-    const label = clean(select.options[select.selectedIndex]?.textContent);
-    const num = label.match(/(\d+(?:[.,]\d+)?)/);
+    const option = select.options[select.selectedIndex];
+    if (!option || option.disabled) return null;
+    const label = clean(option.textContent);
+    const num = label.match(/(?:[ée]pisode|[ée]p\.?)\s*(\d+(?:[.,]\d+)?)/i) || label.match(/(\d+(?:[.,]\d+)?)/);
 
     let kind = 'tv', season = 1, part = 1;
     const sm = section.match(/^saison(\d+)(?:-(\d+))?$/i);
@@ -31,8 +33,8 @@
     else kind = 'special';
     if (!num && kind !== 'film') return null;
 
-    const title = text(doc, '#titreOeuvre') || fromSlug(slug);
-    const number = num ? toNumber(num[1]) : 1;
+    const title = stripLang(text(doc, '#titreOeuvre')) || fromSlug(slug);
+    const number = num ? toNumber(num[1]) : select.selectedIndex + 1;
     // Chaque film est une fiche séparée sur MAL : il compte comme épisode 1.
     const key = `as:${slug}:${section}` + (kind === 'film' ? `:${number}` : '');
     return {
@@ -54,7 +56,7 @@
     let rest = null;
     for (const prefix of [slug, baseSlug]) if (bare.startsWith(prefix + '-')) { rest = bare.slice(prefix.length + 1); break; }
     const n = rest !== null
-      ? rest.match(/^(?:episode-|ep-)?(\d{1,4})(?:-(5))?(?:-|$)/i)
+      ? rest.match(/^(?:[ée]pisode-|[ée]p-)?(\d{1,4})(?:[-.,](5))?(?:-|$)/i)
       : bare.match(/-(\d{1,4})$/);
     const isFilm = !n && /(^|-)(film|movie)(-|$)/i.test(epSlug);
     if (!n && !isFilm) return null;
@@ -72,7 +74,8 @@
   // Autres miroirs : on lit « ... Saison X ... Épisode Y » dans le titre de la page
   function generic(url, doc) {
     const sources = [text(doc, 'h1'), clean(doc.title)];
-    for (const src of sources) {
+    for (const source of sources) {
+      const src = source.replace(/\bS(\d{1,2})\s*E(\d{1,4})\b/i, 'Saison $1 Épisode $2');
       // \b ne reconnaît pas « É » : on vérifie à la main qu'aucune lettre ne précède
       const m = src.match(/^(.*?)(?<!\p{L})(?:[ée]pisode|[ée]p\.?)\s*(\d{1,4}(?:[.,]5)?)(?!\d)/iu);
       if (!m) continue;
@@ -80,12 +83,11 @@
       const title = stripLang(clean(m[1]
         .replace(/^(voir(\s+anime)?|regarder)\s+/i, '')
         .replace(/[\s\-–—|:,]*\b(?:saison|season)\s*\d+\b/i, '')
-        .replace(/[\s\-–—|:,]+$/, '')
         .replace(/[\s\-–—|:,]+$/, '')));
       if (title.length < 2) continue;
-      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const slug = title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
       return {
-        site: url.hostname, key: `gen:${slug}:s${season}`, title, altTitle: title, kind: 'tv', season, part: 1,
+        site: url.hostname, key: `gen:${url.hostname}:${slug}:s${season}`, title, altTitle: title, kind: 'tv', season, part: 1,
         episode: toNumber(m[2]), lang: /\bvf\b/i.test(src) ? 'VF' : /vostfr/i.test(src) ? 'VOSTFR' : ''
       };
     }
